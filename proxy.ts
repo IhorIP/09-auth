@@ -39,7 +39,7 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next();
 
   if (isAuthenticated && isPublicRoute) {
-    response = NextResponse.redirect(new URL('/profile', request.url));
+    response = NextResponse.redirect(new URL('/', request.url));
   }
 
   if (!isAuthenticated && isPrivateRoute) {
