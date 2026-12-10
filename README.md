@@ -1,15 +1,15 @@
-# NoteHub — Zustand, SEO, Roboto
+# NoteHub — авторизація (Next.js)
 
 Next.js (App Router) + TanStack Query + Zustand.
 
-- SEO: `metadata` / `generateMetadata` + Open Graph на всіх сторінках
-- Шрифт Roboto через `next/font/google`
-- `/notes/action/create` — створення нотатки; чернетка зберігається в Zustand (+ `localStorage`)
-- `/notes/filter/[...slug]` — список нотаток з фільтром за тегом
-- `@modal/(.)notes/[id]` — модальний перегляд нотатки
+- `app/(auth routes)` — `/sign-in`, `/sign-up`
+- `app/(private routes)` — `/profile`, `/profile/edit`, `/notes/...` (захищені через `proxy.ts`)
+- `app/api` — готові серверні роути (проксі до https://notehub-api.goit.study)
+- `lib/api/clientApi.ts` — запити з клієнтських компонентів, `lib/api/serverApi.ts` — із серверних
 
 ## Запуск
 
 1. `npm install`
-2. Створіть `.env` з `.env.example` і вкажіть `NEXT_PUBLIC_NOTEHUB_TOKEN`
+2. Створіть `.env` з `.env.example`: `NEXT_PUBLIC_API_URL=http://localhost:3000`
+   (на Vercel вкажіть URL свого застосунку)
 3. `npm run dev`

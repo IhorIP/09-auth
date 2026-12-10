@@ -1,0 +1,88 @@
+'use client';
+
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { updateMe } from '@/lib/api/clientApi';
+import { useAuthStore } from '@/lib/store/authStore';
+import { getErrorMessage } from '@/lib/getErrorMessage';
+import css from './EditProfilePage.module.css';
+
+export default function EditProfile() {
+  const router = useRouter();
+  const user = useAuthStore((state) => state.user);
+  const setUser = useAuthStore((state) => state.setUser);
+  const [editedName, setEditedName] = useState<string | null>(null);
+  const [error, setError] = useState('');
+
+  const username = editedName ?? user?.username ?? '';
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError('');
+
+    try {
+      const updatedUser = await updateMe({ username });
+
+      setUser(updatedUser);
+      router.push('/profile');
+    } catch (error) {
+      setError(getErrorMessage(error));
+    }
+  };
+
+  const handleCancel = () => {
+    router.back();
+  };
+
+  return (
+    <main className={css.mainContent}>
+      <div className={css.profileCard}>
+        <h1 className={css.formTitle}>Edit Profile</h1>
+
+        {user?.avatar && (
+          <Image
+            src={user.avatar}
+            alt="User Avatar"
+            width={120}
+            height={120}
+            className={css.avatar}
+          />
+        )}
+
+        <form className={css.profileInfo} onSubmit={handleSubmit}>
+          <div className={css.usernameWrapper}>
+            <label htmlFor="username">Username:</label>
+            <input
+              id="username"
+              type="text"
+              name="username"
+              className={css.input}
+              value={username}
+              onChange={(event) => setEditedName(event.target.value)}
+              required
+            />
+          </div>
+
+          <p>Email: {user?.email}</p>
+
+          <div className={css.actions}>
+            <button type="submit" className={css.saveButton}>
+              Save
+            </button>
+            <button
+              type="button"
+              className={css.cancelButton}
+              onClick={handleCancel}
+            >
+              Cancel
+            </button>
+          </div>
+
+          {error && <p>{error}</p>}
+        </form>
+      </div>
+    </main>
+  );
+}
